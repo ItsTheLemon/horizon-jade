@@ -1,0 +1,74 @@
+id = "jade_port"
+name = "Jade"
+version = "26.3.5"
+authors = ["Snownee (original)", "ItsTheLemon (Horizon port)"]
+license = "CC-BY-NC-SA-4.0"
+api = "0.2"
+side = "client"
+namespaces = ["jade"]
+capabilities = ["registries"]
+description = "Shows what you are looking at, with details such as health, crop growth and container contents. Unofficial Horizon port of Jade by Snownee, https://github.com/Snownee/Jade."
+credits = "Original mod: Jade by Snownee, https://modrinth.com/mod/jade"
+homepage = "https://github.com/ItsTheLemon/horizon-jade"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# `RayTracing`'s block rays use the game's own shapes.
+[[native.module]]
+id = "tick"
+file = "crates/horizon-client/src/game/native_hooks/client_tick_post.rs"
+name = "jade_tick"
+source = "src/game/tick.rs"
+
+[[native.mixin]]
+id = "client_tick"
+target = "horizon_client::game::native_hooks::client_tick_post::Game<'_>::native_client_tick_post"
+kind = "HEAD"
+helper = "src/mixin/client_tick.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+# The mod's page in Options > Mods is its own screen, and closing it goes back there.
+[[native.mixin]]
+id = "apply_packet"
+target = "horizon_client::game::remote::Game<'_>::apply_packet"
+kind = "HEAD"
+helper = "src/mixin/apply_packet.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "packet", ty = "&C", value = "&packet" },
+]
+
+[[native.mixin]]
+id = "open_config"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/open_config.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+[[native.mixin]]
+id = "close_config"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/close_config.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# The config screens pause a single-player game.
+[[native.mixin]]
+id = "pauses_game"
+target = "horizon_client::game::pointer_capture::Game<'_>::pauses_game"
+kind = "RETURN"
+helper = "src/mixin/pauses_game.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "value", ty = "bool", value = "$value" },
+]
