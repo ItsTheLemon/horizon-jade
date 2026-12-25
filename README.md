@@ -8,7 +8,7 @@ A port of the Fabric mod [Jade](https://modrinth.com/mod/jade) by **Snownee** to
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![A furnace and what is in it](screenshots/furnace.jpg)
+![Look at something and the box on top tells you about it](screenshots/look.gif)
 
 ## Download
 
@@ -51,8 +51,8 @@ Taken in game with this port, on Minecraft 26.4.1.
 ![What a chest holds](screenshots/chest.jpg)
 *What a chest holds*
 
-![How far a crop has grown](screenshots/crop.jpg)
-*How far a crop has grown*
+![A furnace and what is in it](screenshots/furnace.jpg)
+*A furnace and what is in it*
 
 ![A horse with its health, jump and speed](screenshots/horse.jpg)
 *A horse with its health, jump and speed*
