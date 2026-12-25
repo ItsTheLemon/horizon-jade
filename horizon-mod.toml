@@ -1,6 +1,6 @@
 id = "jade_port"
 name = "Jade"
-version = "26.3.5-h1"
+version = "26.3.5-26.3-h1"
 authors = ["Snownee (original)", "ItsTheLemon (Horizon port)"]
 license = "CC-BY-NC-SA-4.0"
 api = "0.2"
