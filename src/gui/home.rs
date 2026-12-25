@@ -139,8 +139,19 @@ fn today() -> [i32; 3] {
         year: i32,
         rest: [i64; 8],
     }
+    #[cfg(not(windows))]
     unsafe extern "C" {
         fn localtime_r(time: *const i64, out: *mut Tm) -> *mut Tm;
+    }
+    // Windows has the same call with the arguments the other way round; it fills the nine numbers at the start of `Tm`.
+    #[cfg(windows)]
+    unsafe extern "C" {
+        fn _localtime64_s(out: *mut Tm, time: *const i64) -> i32;
+    }
+    #[cfg(windows)]
+    unsafe fn localtime_r(time: *const i64, out: *mut Tm) -> *mut Tm {
+        // SAFETY: the caller passes valid pointers.
+        if unsafe { _localtime64_s(out, time) } == 0 { out } else { std::ptr::null_mut() }
     }
     let mut tm = Tm { sec: 0, min: 0, hour: 0, day: 1, month: 0, year: 70, rest: [0; 8] };
     // SAFETY: `Tm` starts like C's `struct tm` and is larger than it; both pointers are valid.

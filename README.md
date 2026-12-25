@@ -14,8 +14,8 @@ A port of the Fabric mod [Jade](https://modrinth.com/mod/jade) by **Snownee** to
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
-| **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [26.3.5](https://github.com/ItsTheLemon/horizon-jade/releases/tag/v26.3.5) | [jade_port-26.3.5.hmod](https://github.com/ItsTheLemon/horizon-jade/releases/download/v26.3.5/jade_port-26.3.5.hmod) |
-| **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [26.3.5-26.3](https://github.com/ItsTheLemon/horizon-jade/releases/tag/v26.3.5-26.3) | [jade_port-26.3.5-26.3.hmod](https://github.com/ItsTheLemon/horizon-jade/releases/download/v26.3.5-26.3/jade_port-26.3.5-26.3.hmod) |
+| **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [26.3.5-h1](https://github.com/ItsTheLemon/horizon-jade/releases/tag/v26.3.5-h1) | [jade_port-26.3.5-h1.hmod](https://github.com/ItsTheLemon/horizon-jade/releases/download/v26.3.5-h1/jade_port-26.3.5-h1.hmod) |
+| **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [26.3.5-26.3-h1](https://github.com/ItsTheLemon/horizon-jade/releases/tag/v26.3.5-26.3-h1) | [jade_port-26.3.5-26.3-h1.hmod](https://github.com/ItsTheLemon/horizon-jade/releases/download/v26.3.5-26.3-h1/jade_port-26.3.5-26.3-h1.hmod) |
 
 Pick the file for the Horizon build you play on. Each file works only on the build it names.
 
